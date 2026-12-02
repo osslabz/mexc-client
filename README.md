@@ -96,3 +96,7 @@ generates the Java classes with `protobuf-maven-plugin`.
 
 To update, copy the upstream files over the vendored ones, reapply the package and the first-line source comment with
 the new commit, and run `mvn verify`.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).

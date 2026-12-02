@@ -1,30 +1,22 @@
 # MEXC Client
+
 [![License](https://img.shields.io/github/license/osslabz/mexc-client)](LICENSE)
 [![Build](https://img.shields.io/github/actions/workflow/status/osslabz/mexc-client/build-on-push.yml?branch=dev&label=build&logo=git)](https://github.com/osslabz/mexc-client/actions/workflows/build-on-push.yml)
 [![Release](https://img.shields.io/github/actions/workflow/status/osslabz/mexc-client/release.yml?branch=dev&label=release&logo=semanticrelease)](https://github.com/osslabz/mexc-client/actions/workflows/release.yml)
 [![Reproducible Builds](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jvm-repo-rebuild/reproducible-central/master/content/net/osslabz/mexc-client/badge.json)](https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/net/osslabz/mexc-client/README.md)
 [![Maven Central](https://img.shields.io/maven-central/v/net.osslabz/mexc-client?label=Maven%20Central)](https://central.sonatype.com/artifact/net.osslabz/mexc-client)
 
-Connects to [MEXC's Websocket API](https://www.mexc.com/mexc-api) and allows to subscribe to various data channels.
+Java client for [MEXC's websocket API](https://www.mexc.com/mexc-api) that streams OHLC data and account order updates.
 It uses the protobuf channels on `wss://wbs-api.mexc.com/ws`; MEXC refuses the older JSON channels.
 
-Features:
----------
-- OHLC streaming for all supported intervals
-- Order updates of your own account, with the listen key kept alive
-- Robust connection lost detection with automatic re-connect and resubscribe to previously subscribed topics
-- A PING every 20 seconds, since MEXC closes a connection that carries no data for a minute
+The client detects a lost connection, reconnects and resubscribes to the previous topics. It sends a PING every 20
+seconds, since MEXC closes a connection that carries no data for a minute.
 
+## Installation
 
-
-QuickStart
----------
-
-Maven
-------
+Requires Java 17 or later.
 
 ```xml
-
 <dependency>
     <groupId>net.osslabz</groupId>
     <artifactId>mexc-client</artifactId>
@@ -32,8 +24,7 @@ Maven
 </dependency>
 ```
 
-Snapshots
----------
+### Snapshots
 
 Every push to `dev` publishes the next version as a `-SNAPSHOT` to Central's snapshot repository. Maven doesn't
 search that repository by default, so a build that wants a snapshot declares it:
@@ -53,14 +44,13 @@ search that repository by default, so a build that wants a snapshot declares it:
 </repositories>
 ```
 
-Usage
-------
+## Usage
 
 Market data needs no API key:
 
 ```java
 PublicMexcClient client = new PublicMexcClient();
-client.subscribeToOhlc(new CurrencyPair("BTC", "USDT"), Interval.PT1M, ohlc -> log.debug("{}", ohlc));
+client.subscribeToOhlc(new CurrencyPair("BTC", "USDT"), Interval.PT1M, System.out::println);
 
 client.unsubscribeFromOhlc(new CurrencyPair("BTC", "USDT"), Interval.PT1M);
 client.close();
@@ -71,34 +61,38 @@ client can't subscribe again:
 
 ```java
 PrivateMexcClient client = new PrivateMexcClient(accessKey, secretKey);
-client.subscribeToOrders(order -> log.debug("{}", order));
+client.subscribeToOrders(System.out::println);
 
 client.unsubscribeFromOrders();
 client.close();
 ```
 
-Logging
-------
-This project uses slf4j-api but doesn't package an implementation. This is up to the using application. For the
-tests logback is backing slf4j as implementation, with a default configuration logging to STOUT.
+## Logging
 
+The library logs through slf4j-api and ships no binding; the application adds one.
 
-Tests
-------
+## Development
+
+### Tests
+
 `mvn verify` runs the offline tests against a local HTTP and websocket server, plus PMD, Checkstyle, SpotBugs, Error
-Prone, Spotless and a JaCoCo coverage floor. Tests tagged `live` call the real MEXC API and are excluded from the build;
-`UserDataClientTest` and `PrivateMexcClientLiveTest` need `MEXC_API_KEY` and `MEXC_SECRET_KEY`. Run them with
-`mvn test -Dgroups=live -Dsurefire.excluded.groups=`. `PrivateMexcClientLiveTest` waits two minutes for an order you
-place on that account meanwhile.
+Prone, Spotless and a JaCoCo coverage floor.
 
-Protobuf schemas
-------
+Tests tagged `live` call the real MEXC API and are excluded from the build. Run them with:
+
+```bash
+mvn test -Dgroups=live -Dsurefire.excluded.groups=
+```
+
+`UserDataClientTest` and `PrivateMexcClientLiveTest` need `MEXC_API_KEY` and `MEXC_SECRET_KEY`.
+`PrivateMexcClientLiveTest` waits two minutes for an order you place on that account meanwhile.
+
+### Protobuf schemas
+
 MEXC pushes websocket data as protobuf. `src/main/proto` holds a copy of the schemas from
 [mexcdevelop/websocket-proto](https://github.com/mexcdevelop/websocket-proto) (Apache-2.0, license alongside) at commit
 `0c9c4f35dd0fadc3a46a350e909a93379d81e811`, with `java_package` changed to `net.osslabz.mexc.proto`. The build
-generates the Java classes with `protobuf-maven-plugin`. To update, copy the upstream files over the vendored ones,
-reapply the package and the first-line source comment with the new commit, and run `mvn verify`.
+generates the Java classes with `protobuf-maven-plugin`.
 
-Compatibility
-------
-mexc-client targets Java 17.
+To update, copy the upstream files over the vendored ones, reapply the package and the first-line source comment with
+the new commit, and run `mvn verify`.

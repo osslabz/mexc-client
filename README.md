@@ -1,10 +1,9 @@
-Mexc-Client
-============
-![GitHub](https://img.shields.io/github/license/osslabz/mexc-client)
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/osslabz/mexc-client/build-on-push.yml?branch=dev&label=build&logo=git)
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/osslabz/mexc-client/release.yml?branch=dev&label=perform-release&logo=semanticrelease)
+# MEXC Client
+[![License](https://img.shields.io/github/license/osslabz/mexc-client)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/osslabz/mexc-client/build-on-push.yml?branch=dev&label=build&logo=git)](https://github.com/osslabz/mexc-client/actions/workflows/build-on-push.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/osslabz/mexc-client/release.yml?branch=dev&label=release&logo=semanticrelease)](https://github.com/osslabz/mexc-client/actions/workflows/release.yml)
 [![Reproducible Builds](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jvm-repo-rebuild/reproducible-central/master/content/net/osslabz/mexc-client/badge.json)](https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/net/osslabz/mexc-client/README.md)
-[![Maven Central](https://img.shields.io/maven-central/v/net.osslabz/mexc-client?label=Maven%20Central)](https://search.maven.org/artifact/net.osslabz/mexc-client)
+[![Maven Central](https://img.shields.io/maven-central/v/net.osslabz/mexc-client?label=Maven%20Central)](https://central.sonatype.com/artifact/net.osslabz/mexc-client)
 
 Connects to [MEXC's Websocket API](https://www.mexc.com/mexc-api) and allows to subscribe to various data channels.
 It uses the protobuf channels on `wss://wbs-api.mexc.com/ws`; MEXC refuses the older JSON channels.

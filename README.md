@@ -9,10 +9,6 @@ Mexc-Client
 Connects to [MEXC's Websocket API](https://www.mexc.com/mexc-api) and allows to subscribe to various data channels.
 It uses the protobuf channels on `wss://wbs-api.mexc.com/ws`; MEXC refuses the older JSON channels.
 
-One author, one release (0.2.0, November 2024), and one known user, a trading bot of mine. There is no API stability
-guarantee.
-
-
 Features:
 ---------
 - OHLC streaming for all supported intervals

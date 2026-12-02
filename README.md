@@ -20,7 +20,7 @@ Requires Java 17 or later.
 <dependency>
     <groupId>net.osslabz</groupId>
     <artifactId>mexc-client</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
 </dependency>
 ```
 

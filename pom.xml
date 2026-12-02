@@ -7,7 +7,7 @@
     <version>1.0.1-SNAPSHOT</version>
 
     <name>${project.groupId}:${project.artifactId}</name>
-    <description>Connects to MEXC's Websocket API and allows to subscribe to various data channels.</description>
+    <description>Java client for MEXC's websocket API that streams OHLC data and account order updates.</description>
     <url>https://github.com/osslabz/mexc-client</url>
 
     <properties>

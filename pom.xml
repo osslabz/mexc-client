@@ -24,7 +24,7 @@
         <jackson.version>2.23.0</jackson.version>
         <okhttp.version>5.5.1</okhttp.version>
         <lombok.version>1.18.48</lombok.version>
-        <protobuf.version>4.36.2</protobuf.version>
+        <protobuf.version>4.37.0</protobuf.version>
         <surefire.excluded.groups>live</surefire.excluded.groups>
 
         <!-- Floors, not targets: measured coverage minus five points, capped at 0.90 line and
